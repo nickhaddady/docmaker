@@ -1,17 +1,218 @@
-h1, h2, h3, h4, h5, h6 {
-    color: rgb(213, 80, 0);
+/* matlaby.css — MathWorks doc-center look for DocMaker output.
+   Loads after github-markdown-light.css so plain selectors win on source order. */
+
+/* ---------- Roboto ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* ---------- Body typography ---------- */
+.markdown-body {
+    font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.384;
+    color: #212121;
 }
 
-th {
-    color: white;
-    background-color: rgb(213, 80, 0);
+/* ---------- Page layout ---------- */
+main.markdown-body {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 15px 20px;
 }
 
+/* ---------- Headings ---------- */
+.markdown-body h1 {
+    color: #c04c0b;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.136;
+    padding: 0 0 2px 0;
+    margin: 0 0 16px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+.markdown-body h2 {
+    color: #212121;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    padding-top: 5px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e6e6e6;
+}
+.markdown-body h3 {
+    color: #c04c0b;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.333;
+    padding-top: 5px;
+    padding-bottom: 2px;
+    margin-bottom: 5px;
+    border-bottom: none;
+}
+.markdown-body h4 {
+    color: #212121;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.385;
+    padding-top: 5px;
+    margin-bottom: 5px;
+}
+.markdown-body h5 {
+    color: #212121;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.385;
+}
+.markdown-body h6 {
+    color: #212121;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.385;
+}
+
+/* ---------- Paragraphs and lists ---------- */
+.markdown-body p {
+    margin: 0 0 10px 0;
+}
+.markdown-body ul,
+.markdown-body ol {
+    padding-left: 18px;
+    margin-bottom: 10px;
+}
+.markdown-body li {
+    margin-bottom: 5px;
+    line-height: 1.384;
+}
+
+/* ---------- Code blocks ---------- */
+.markdown-body pre {
+    padding: 10px 30px 10px 10px;
+    margin: 0 0 10px 0;
+    border: 1px solid #e6e6e6;
+    background-color: #f5f5f5;
+    border-radius: 0;
+    line-height: 1.42;
+    font-size: 92%;
+    color: #212121;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+.markdown-body pre code {
+    font-size: inherit;
+    background: transparent;
+    padding: 0;
+}
+
+/* ---------- Inline code ---------- */
+.markdown-body code,
+.markdown-body tt {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    border-radius: 0;
+    font-size: 92%;
+    white-space: normal;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* ---------- Links ---------- */
+.markdown-body a,
+.markdown-body a:visited {
+    color: #1171be;
+    text-decoration: none;
+}
+.markdown-body a:hover {
+    text-decoration: underline;
+    color: #1171be;
+}
+
+/* ---------- Tables ---------- */
+.markdown-body table {
+    display: table;
+    width: 100%;
+    margin-bottom: 12px;
+    border: 1px solid #e6e6e6;
+    border-right: none;
+    border-bottom: none;
+    border-collapse: collapse;
+    font-size: 92%;
+    overflow: visible;
+}
+.markdown-body table td,
+.markdown-body table th {
+    border: none;
+    border-right: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 3px 5px;
+}
+.markdown-body table th {
+    background: #f5f5f5;
+    color: #212121;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+}
+.markdown-body table tr:nth-child(2n) {
+    background-color: transparent;
+}
+
+/* ---------- Horizontal rule ---------- */
 .markdown-body hr {
     height: 1px;
+    background-color: #e6e6e6;
+    margin: 16px 0;
+    border: 0;
 }
 
-main.markdown-body {
-    margin-left: 1em;
-    margin-right: 1em;
+/* ---------- Blockquote callout fallback ----------
+   Even before .md files are rewritten with > [!NOTE] / [!TIP] / [!WARNING] syntax,
+   bare blockquotes will at least look like info callouts instead of GitHub gray italic. */
+.markdown-body blockquote {
+    background: #f0f6fb;
+    border-left: 2px solid #1171be;
+    padding: 8px 12px;
+    color: #212121;
+    margin: 0 0 10px 0;
+}
+.markdown-body blockquote p {
+    margin: 0;
+    color: inherit;
+}
+
+/* ---------- GitHub Alert callouts ----------
+   Active once .md files use > [!NOTE], > [!TIP], > [!WARNING], > [!CAUTION] syntax. */
+.markdown-body .markdown-alert {
+    padding: 8px 12px;
+    margin: 0 0 16px 0;
+    border-radius: 0;
+    background: #f0f6fb;
+    border-left: 2px solid #1171be;
+}
+.markdown-body .markdown-alert.markdown-alert-tip {
+    background: #f0fbf3;
+    border-left-color: #008013;
+}
+.markdown-body .markdown-alert.markdown-alert-warning {
+    background: #fff8e8;
+    border-left-color: #b36205;
+}
+.markdown-body .markdown-alert.markdown-alert-caution {
+    background: #fdf0f0;
+    border-left-color: #e11b14;
+}
+.markdown-body .markdown-alert .markdown-alert-title {
+    color: inherit;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+/* ---------- Images ---------- */
+.markdown-body img {
+    border: 1px solid #e6e6e6;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+}
+.markdown-body p > img:only-child {
+    display: block;
+    margin: 10px 0;
 }
