@@ -24,6 +24,9 @@ switch lower( n )
         h = getValue( "GitLab hostname", "www.gitlab.com" );
         t = getValue( "GitLab token", "" );
         c = docmaker.GitLab( h, t );
+    case "localcmark"
+        b = getValue( "LocalCmark binary", "cmark-gfm" );
+        c = docmaker.LocalCmark( b );
     otherwise
         error( "docmaker:Unhandled", "Unknown converter ""%s"".", n )
 end
